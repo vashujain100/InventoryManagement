@@ -3,6 +3,8 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:intl/intl.dart';
 import 'package:twetter/services/orders_services.dart';
 
+import '../services/invoice_service.dart';
+
 import '../models/order.dart';
 import '../widgets/order_dialog.dart';
 
@@ -16,6 +18,7 @@ class OrderScreen extends StatefulWidget {
 class _OrderScreenState extends State<OrderScreen>
     with SingleTickerProviderStateMixin {
   final _orderService = OrdersService();
+  final _invoiceService = InvoiceService();
   List<Order> _orders = [];
   List<Order> _filteredOrders = [];
   bool _isLoading = true;
@@ -72,7 +75,7 @@ class _OrderScreenState extends State<OrderScreen>
         title: Text('Orders',
             style: Theme.of(context)
                 .textTheme
-                .headline6
+                .titleLarge
                 ?.copyWith(color: Theme.of(context).colorScheme.onPrimary)),
         actions: [
           IconButton(
@@ -142,12 +145,12 @@ class _OrderScreenState extends State<OrderScreen>
             SizedBox(height: 16),
             Text(
               'No orders found',
-              style: Theme.of(context).textTheme.headline6,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
             SizedBox(height: 8),
             Text(
               'Try a different search or add a new order',
-              style: Theme.of(context).textTheme.subtitle1,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           ],
         ),
@@ -174,12 +177,12 @@ class _OrderScreenState extends State<OrderScreen>
                       order.customerName,
                       style: Theme.of(context)
                           .textTheme
-                          .subtitle1
+                          .titleMedium
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     subtitle: Text(
                       'Piece: ${order.piece} - ${DateFormat('MMM dd, yyyy').format(order.date)}',
-                      style: Theme.of(context).textTheme.caption,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                     trailing: Text(
                       '₹${order.paymentDue.toStringAsFixed(2)}',
@@ -204,10 +207,34 @@ class _OrderScreenState extends State<OrderScreen>
                             Text('Sizes and Quantities:',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .subtitle2
+                                    .titleSmall
                                     ?.copyWith(fontWeight: FontWeight.bold)),
                             ...order.sizesQuantityMap.entries.map((e) =>
                                 _buildDetailRow(e.key, e.value.toString())),
+                          ],
+                        ),
+                      ),
+                      // ── Invoice button ──────────────────────────────────
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            ElevatedButton.icon(
+                              icon: const Icon(Icons.picture_as_pdf, size: 18),
+                              label: const Text('Generate Invoice'),
+                              onPressed: () => _generateInvoice(order),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor:
+                                    Theme.of(context).colorScheme.primary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 10),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -233,6 +260,21 @@ class _OrderScreenState extends State<OrderScreen>
         ],
       ),
     );
+  }
+
+  Future<void> _generateInvoice(Order order) async {
+    try {
+      final bytes = await _invoiceService.generateInvoicePdf(order);
+      if (mounted) {
+        await _invoiceService.openInvoicePreview(context, bytes);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to generate invoice: $e')),
+        );
+      }
+    }
   }
 
   void _onOrderPlaced(Order newOrder) {

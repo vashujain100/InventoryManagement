@@ -43,7 +43,7 @@ class _CustomerScreenState extends State<CustomerScreen> {
         title: Text('Customers',
             style: Theme.of(context)
                 .textTheme
-                .headline6
+                .titleLarge
                 ?.copyWith(color: Theme.of(context).colorScheme.onPrimary)),
         elevation: 0,
       ),
@@ -66,12 +66,12 @@ class _CustomerScreenState extends State<CustomerScreen> {
           SizedBox(height: 16),
           Text(
             'No customers yet',
-            style: Theme.of(context).textTheme.headline6,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
           SizedBox(height: 8),
           Text(
             'Add your first customer to get started',
-            style: Theme.of(context).textTheme.subtitle1,
+            style: Theme.of(context).textTheme.titleMedium,
           ),
         ],
       ),
@@ -103,7 +103,7 @@ class _CustomerScreenState extends State<CustomerScreen> {
               customer.name,
               style: Theme.of(context)
                   .textTheme
-                  .subtitle1
+                  .titleMedium
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             subtitle: Column(
@@ -112,7 +112,7 @@ class _CustomerScreenState extends State<CustomerScreen> {
                 SizedBox(height: 4),
                 Text(
                   'Payment Pending: ₹${totalPaymentPending.toStringAsFixed(2)}',
-                  style: Theme.of(context).textTheme.bodyText2?.copyWith(
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color:
                             totalPaymentPending > 0 ? Colors.red : Colors.green,
                       ),
@@ -121,7 +121,7 @@ class _CustomerScreenState extends State<CustomerScreen> {
                     customer.contactNo!.isNotEmpty)
                   Text(
                     'Contact: ${customer.contactNo}',
-                    style: Theme.of(context).textTheme.caption,
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
               ],
             ),
@@ -158,7 +158,7 @@ class _CustomerScreenState extends State<CustomerScreen> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text('Add Customer',
-              style: Theme.of(context).textTheme.headline6),
+              style: Theme.of(context).textTheme.titleLarge),
           content: Form(
             key: _formKey,
             child: Column(

@@ -59,7 +59,7 @@ class _SizeQuantityEntryWidgetState extends State<SizeQuantityEntryWidget> {
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
                   widget.size,
-                  style: Theme.of(context).textTheme.subtitle1?.copyWith(
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                   textAlign: TextAlign.center,

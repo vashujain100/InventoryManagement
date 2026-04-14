@@ -44,10 +44,10 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text('Edit Piece: ${widget.piece.pieceNumber}',
-                  style: Theme.of(context).textTheme.headline6),
+                  style: Theme.of(context).textTheme.titleLarge),
               SizedBox(height: 24),
               Text('Sizes and Quantities',
-                  style: Theme.of(context).textTheme.subtitle1),
+                  style: Theme.of(context).textTheme.titleMedium),
               SizedBox(height: 8),
               _buildSizeQuantityList(),
               SizedBox(height: 16),
@@ -83,7 +83,7 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
               },
             ),
             trailing: IconButton(
-              icon: Icon(Icons.delete, color: Theme.of(context).errorColor),
+              icon: Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
               onPressed: () => _showConfirmationDialog(context, entry.key),
             ),
           );
@@ -100,7 +100,7 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Add New Size', style: Theme.of(context).textTheme.subtitle2),
+            Text('Add New Size', style: Theme.of(context).textTheme.titleSmall),
             SizedBox(height: 8),
             Row(
               children: [
@@ -145,7 +145,7 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
         TextButton(
           onPressed: () => _showDeleteConfirmationDialog(context),
           child: Text('Delete Piece'),
-          style: TextButton.styleFrom(primary: Theme.of(context).errorColor),
+          style: TextButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
         ),
         Row(
           children: [
@@ -207,7 +207,7 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
               },
               child: Text('Yes'),
               style: ElevatedButton.styleFrom(
-                  primary: Theme.of(context).errorColor),
+                  backgroundColor: Theme.of(context).colorScheme.error),
             ),
           ],
         );
@@ -236,7 +236,7 @@ class _EditQuantityDialogState extends State<EditQuantityDialog> {
               },
               child: Text('Yes'),
               style: ElevatedButton.styleFrom(
-                  primary: Theme.of(context).errorColor),
+                  backgroundColor: Theme.of(context).colorScheme.error),
             ),
           ],
         );

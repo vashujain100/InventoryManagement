@@ -3,6 +3,8 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:intl/intl.dart';
 import 'package:twetter/services/orders_services.dart';
 
+import '../services/invoice_service.dart';
+
 import '../models/customer.dart';
 import '../models/order.dart';
 import '../widgets/order_dialog.dart';
@@ -19,6 +21,7 @@ class CustomerDetailsScreen extends StatefulWidget {
 
 class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
   final _orderService = OrdersService();
+  final _invoiceService = InvoiceService();
   List<Order> _customerOrders = [];
   bool _isLoading = true;
   final GlobalKey<SliverAnimatedListState> _listKey =
@@ -127,14 +130,14 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: Theme.of(context).textTheme.subtitle2?.copyWith(
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           color: isHighlighted
                               ? Theme.of(context).colorScheme.onSecondary
                               : null,
                         )),
                 SizedBox(height: 4),
                 Text(value,
-                    style: Theme.of(context).textTheme.headline6?.copyWith(
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: isHighlighted
                               ? Theme.of(context).colorScheme.onSecondary
@@ -159,7 +162,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
           child: Text('No orders yet',
               style: Theme.of(context)
                   .textTheme
-                  .headline6
+                  .titleLarge
                   ?.copyWith(color: Colors.grey)),
         ),
       );
@@ -192,10 +195,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
         title: Text('Order: ${order.piece}',
             style: Theme.of(context)
                 .textTheme
-                .subtitle1
+                .titleMedium
                 ?.copyWith(fontWeight: FontWeight.bold)),
         subtitle: Text('Date: ${DateFormat('MMM dd, yyyy').format(order.date)}',
-            style: Theme.of(context).textTheme.caption),
+            style: Theme.of(context).textTheme.bodySmall),
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
@@ -213,10 +216,33 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 Text('Sizes and Quantities:',
                     style: Theme.of(context)
                         .textTheme
-                        .subtitle2
+                        .titleSmall
                         ?.copyWith(fontWeight: FontWeight.bold)),
                 ...order.sizesQuantityMap.entries.map((entry) =>
                     _buildOrderDetail(entry.key, entry.value.toString())),
+              ],
+            ),
+          ),
+          // ── Invoice button ───────────────────────────────────────────────
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                ElevatedButton.icon(
+                  icon: const Icon(Icons.picture_as_pdf, size: 18),
+                  label: const Text('Generate Invoice'),
+                  onPressed: () => _generateInvoice(order),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -232,10 +258,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: Theme.of(context).textTheme.bodyText2),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium),
           Text(
             value,
-            style: Theme.of(context).textTheme.bodyText1?.copyWith(
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: isHighlighted
                       ? Theme.of(context).colorScheme.secondary
@@ -245,6 +271,24 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _generateInvoice(Order order) async {
+    try {
+      final bytes = await _invoiceService.generateInvoicePdf(
+        order,
+        customer: widget.customer,
+      );
+      if (mounted) {
+        await _invoiceService.openInvoicePreview(context, bytes);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to generate invoice: $e')),
+        );
+      }
+    }
   }
 
   void _showAddOrderDialog(BuildContext context) {

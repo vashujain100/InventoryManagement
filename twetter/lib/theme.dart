@@ -42,7 +42,7 @@ class AppTheme {
       primaryContainer: _lightPrimaryVariantColor,
       secondary: _lightSecondaryColor,
       secondaryContainer: _lightSecondaryVariantColor,
-      background: _lightBackgroundColor,
+      surface: _lightBackgroundColor,
       error: _lightErrorColor,
     ),
     textTheme: GoogleFonts.robotoTextTheme().apply(
@@ -62,8 +62,8 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        primary: _lightPrimaryColor,
-        onPrimary: Colors.white,
+        backgroundColor: _lightPrimaryColor,
+        foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
@@ -71,7 +71,7 @@ class AppTheme {
         elevation: 4,
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 4,
       shape: RoundedRectangleBorder(
@@ -105,7 +105,7 @@ class AppTheme {
       primaryContainer: _earthPrimaryVariantColor,
       secondary: _earthSecondaryColor,
       secondaryContainer: _earthSecondaryVariantColor,
-      background: _earthBackgroundColor,
+      surface: _earthBackgroundColor,
       error: _earthErrorColor,
     ),
     textTheme: GoogleFonts.robotoTextTheme().apply(
@@ -125,8 +125,8 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        primary: _earthPrimaryColor,
-        onPrimary: Colors.white,
+        backgroundColor: _earthPrimaryColor,
+        foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
@@ -134,7 +134,7 @@ class AppTheme {
         elevation: 4,
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 4,
       shape: RoundedRectangleBorder(
@@ -167,7 +167,7 @@ class AppTheme {
       primary: _darkPrimaryColor,
       primaryContainer: _darkPrimaryVariantColor,
       secondary: _darkSecondaryColor,
-      background: _darkBackgroundColor,
+      surface: _darkBackgroundColor,
       error: _darkErrorColor,
     ),
     textTheme: GoogleFonts.robotoTextTheme().apply(
@@ -187,8 +187,8 @@ class AppTheme {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        primary: _darkPrimaryColor,
-        onPrimary: Colors.black,
+        backgroundColor: _darkPrimaryColor,
+        foregroundColor: Colors.black,
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
@@ -196,7 +196,7 @@ class AppTheme {
         elevation: 4,
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Color(0xFF1E1E1E),
       elevation: 4,
       shape: RoundedRectangleBorder(

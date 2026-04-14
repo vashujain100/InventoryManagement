@@ -47,7 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         title: Text('Dashboard',
             style: Theme.of(context)
                 .textTheme
-                .headline6
+                .titleLarge
                 ?.copyWith(color: Theme.of(context).colorScheme.onPrimary)),
         elevation: 0,
         actions: [
@@ -81,7 +81,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                       'Welcome back!',
                       style: Theme.of(context)
                           .textTheme
-                          .headline5
+                          .headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     SizedBox(height: 24),
@@ -178,7 +178,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     'Quick Stats',
                     style: Theme.of(context)
                         .textTheme
-                        .headline6
+                        .titleLarge
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 16),
@@ -220,12 +220,12 @@ class _DashboardScreenState extends State<DashboardScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: Theme.of(context).textTheme.subtitle2),
+                Text(label, style: Theme.of(context).textTheme.titleSmall),
                 Text(
                   value,
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
               ],

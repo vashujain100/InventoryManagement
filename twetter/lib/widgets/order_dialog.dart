@@ -158,7 +158,7 @@ class _OrderDialogState extends State<OrderDialog> {
         if (_pieces.isEmpty) {
           return AlertDialog(
             title: Text('Error',
-                style: TextStyle(color: Theme.of(context).errorColor)),
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
             content: Text("Please add pieces first"),
             actions: [
               TextButton(
@@ -181,14 +181,14 @@ class _OrderDialogState extends State<OrderDialog> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text('Add New Order',
-                        style: Theme.of(context).textTheme.headline6),
+                        style: Theme.of(context).textTheme.titleLarge),
                     SizedBox(height: 16),
                     _buildCustomerField(),
                     SizedBox(height: 16),
                     _buildPieceDropdown(),
                     SizedBox(height: 16),
                     Text('Sizes and Quantities',
-                        style: Theme.of(context).textTheme.subtitle1),
+                        style: Theme.of(context).textTheme.titleMedium),
                     ..._buildSizeQuantityFields(),
                     SizedBox(height: 16),
                     _buildPaymentFields(),
@@ -210,7 +210,7 @@ class _OrderDialogState extends State<OrderDialog> {
             'Customer: ${widget.customer!.name}',
             style: Theme.of(context)
                 .textTheme
-                .subtitle1
+                .titleMedium
                 ?.copyWith(fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           )

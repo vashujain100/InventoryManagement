@@ -48,7 +48,7 @@ class _StockScreenState extends State<StockScreen> {
         title: Text('Stock Items',
             style: Theme.of(context)
                 .textTheme
-                .headline6
+                .titleLarge
                 ?.copyWith(color: Theme.of(context).colorScheme.onPrimary)),
         actions: [
           IconButton(
@@ -120,13 +120,13 @@ class _StockScreenState extends State<StockScreen> {
             'Your stock is empty',
             style: Theme.of(context)
                 .textTheme
-                .headline5
+                .headlineSmall
                 ?.copyWith(fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 10),
           Text(
             'Add some pieces to get started!',
-            style: Theme.of(context).textTheme.subtitle1,
+            style: Theme.of(context).textTheme.titleMedium,
           ),
         ],
       ),
@@ -168,19 +168,19 @@ class _StockScreenState extends State<StockScreen> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text('Delete All Pieces?',
-              style: TextStyle(color: Theme.of(context).errorColor)),
+              style: TextStyle(color: Theme.of(context).colorScheme.error)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 'Are you sure you want to delete all pieces? This action cannot be undone.',
-                style: Theme.of(context).textTheme.bodyText2,
+                style: Theme.of(context).textTheme.bodyMedium,
               ),
               SizedBox(height: 20),
               Text('Type "Delete" to confirm:',
                   style: Theme.of(context)
                       .textTheme
-                      .subtitle2
+                      .titleSmall
                       ?.copyWith(fontWeight: FontWeight.bold)),
               TextField(
                 controller: _deleteConfirmController,
@@ -213,7 +213,7 @@ class _StockScreenState extends State<StockScreen> {
               },
               child: Text('Delete All'),
               style: ElevatedButton.styleFrom(
-                  primary: Theme.of(context).errorColor),
+                  backgroundColor: Theme.of(context).colorScheme.error),
             ),
           ],
         );
@@ -282,7 +282,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
               'Piece Number: ${widget.piece.pieceNumber}',
               style: Theme.of(context)
                   .textTheme
-                  .subtitle1
+                  .titleMedium
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             trailing: Row(
@@ -317,13 +317,13 @@ class _CustomExpansionTileState extends State<CustomExpansionTile>
                       children: <Widget>[
                         Text(
                           'Size ${entry.key}:',
-                          style: Theme.of(context).textTheme.bodyText2,
+                          style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         Text(
                           '${entry.value}',
                           style: Theme.of(context)
                               .textTheme
-                              .bodyText1
+                              .bodyLarge
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ],
